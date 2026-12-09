@@ -1,0 +1,19 @@
+:root {
+    --srp-primary: #00b4ed;
+    --srp-accent: #ec9300;
+    --srp-page-bg: #f2f8fc;
+}
+
+body {
+    background: var(--srp-page-bg);
+}
+
+.pf-v5-c-masthead {
+    border-top: 4px solid var(--srp-primary);
+}
+
+.pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--m-primary--BackgroundColor: var(--srp-primary);
+    --pf-v5-c-button--m-primary--hover--BackgroundColor: #0098c7;
+    --pf-v5-c-button--m-primary--focus--BackgroundColor: #0098c7;
+}

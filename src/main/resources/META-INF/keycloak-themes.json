@@ -1,9 +1,9 @@
 {
     "themes": [{
         "name" : "knowprocess",
-        "types": [ "login", "email" ]
+        "types": [ "login", "email", "account", "admin" ]
     },{
         "name" : "srp",
-        "types": [ "login", "email" ]
+        "types": [ "login", "email", "account", "admin" ]
     }]
 }

@@ -58,7 +58,7 @@ docker pull ghcr.io/<GHCR_OWNER>/keycloak-knowprocess-theme:2.0.0
 Release History
 ---------------
 
-- 2.0.0 - 2026 - Keycloak 26.8 and Java 21 target
+- 2.0.0 - 11 Dec 26 - Keycloak 26.8 and Java 21 target
 - 1.1.0 - 27 Nov 20 - SRP theme (functional prototype)
 - 1.0.0 - 13 Oct 20 - KnowProcess theme (functional prototype)
 
