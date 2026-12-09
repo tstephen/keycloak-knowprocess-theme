@@ -1,4 +1,4 @@
-FROM busybox:1.36.1
+FROM busybox:1.38.0
 
 ARG JAR_FILE=target/knowprocess-theme-2.0.0.jar
 
