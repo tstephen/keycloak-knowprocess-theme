@@ -92,8 +92,9 @@ div#kc-logo-wrapper {
 div.kc-logo-text {
     background-image: url(../img/knowprocess-logo.svg);
     background-repeat: no-repeat;
-    height: 75px;
-    width: 300px;
+    background-size: contain;
+    height: 125px;
+    width: 200px;
     margin: 0 auto;
 }
 
