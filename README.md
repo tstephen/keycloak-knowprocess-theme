@@ -33,12 +33,7 @@ The current release targets **Keycloak 26.8** and is built with **Java 21**, mat
    keycloak-26.8.2/bin/kc.sh start-dev
    ```
 
-Pull requests targeting `master` run the build and verify that the JAR contains the Keycloak theme registry and both theme families:
-
-- `knowprocess/login`
-- `knowprocess/email`
-- `srp/login`
-- `srp/email`
+Pull requests targeting `master` run `mvn clean verify`, including unit tests that validate theme structure and referenced assets.
 
 ### Container build
 
