@@ -5,30 +5,37 @@ This project packages the `knowprocess` and `srp` Keycloak themes as a JAR and p
 
 The current release targets **Keycloak 26.8** and is built with **Java 21**, matching the official Keycloak container runtime line.
 
-Build
------
+## Development
 
-Run the Maven verification lifecycle:
+1. Download and unpack the target keycloak distribution into the project root (where `pom.xml` sits).
 
-```sh
-mvn --batch-mode --no-transfer-progress clean verify
-```
+2. Run the Maven verification lifecycle:
 
-The resulting JAR is written to:
+   ```sh
+   mvn clean verify
+   ```
 
-```text
-target/knowprocess-theme-2.0.0.jar
-```
+3. Copy the resulting JAR file to the keycloak profiles directory.
 
-Pull requests targeting `master` run the build and verify that the JAR contains the Keycloak theme registry and both theme families:
+   ```sh
+   cp target/knowprocess-theme-2.0.0.jar keycloak-26.8.2/providers/
+   ```
 
-- `knowprocess/login`
-- `knowprocess/email`
-- `srp/login`
-- `srp/email`
+4. Build keycloak with the new theme included:
 
-Container build
----------------
+   ```sh
+   keycloak-26.8.2/bin/kc.sh build
+   ```
+
+5. Start server for interactive testing
+
+   ```sh
+   keycloak-26.8.2/bin/kc.sh start-dev
+   ```
+
+Pull requests targeting `master` run `mvn clean verify`, including unit tests that validate theme structure and referenced assets.
+
+### Container build
 
 Build the sidecar image locally after creating the Maven package:
 
@@ -39,8 +46,7 @@ docker build \
   .
 ```
 
-GitHub Packages and GHCR
--------------------------
+## Continuous integration
 
 A merge or push to `master` publishes:
 
@@ -55,10 +61,9 @@ Pull the published sidecar image with:
 docker pull ghcr.io/<GHCR_OWNER>/keycloak-knowprocess-theme:2.0.0
 ```
 
-Release History
----------------
+## Release History
 
-- 2.0.0 - 2026 - Keycloak 26.8 and Java 21 target
+- 2.0.0 - 11 Dec 26 - Keycloak 26.8 and Java 21 target
 - 1.1.0 - 27 Nov 20 - SRP theme (functional prototype)
 - 1.0.0 - 13 Oct 20 - KnowProcess theme (functional prototype)
 

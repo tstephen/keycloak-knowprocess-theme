@@ -28,24 +28,6 @@ jobs:
       - name: Build and verify Maven package
         run: mvn --batch-mode --no-transfer-progress clean verify
 
-      - name: Smoke-test theme JAR
-        shell: bash
-        run: |
-          set -euo pipefail
-          JAR=$(find target -maxdepth 1 -name 'knowprocess-theme-*.jar' -print -quit)
-          test -n "$JAR"
-
-          for entry in \
-            META-INF/keycloak-themes.json \
-            theme/knowprocess/login/theme.properties \
-            theme/knowprocess/email/theme.properties \
-            theme/srp/login/theme.properties \
-            theme/srp/email/theme.properties
-          do
-            echo "Checking $entry"
-            jar tf "$JAR" | grep -Fqx "$entry"
-          done
-
       - name: Upload theme JAR
         uses: actions/upload-artifact@v4
         with:
