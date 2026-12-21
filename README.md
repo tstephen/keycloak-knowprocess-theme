@@ -33,7 +33,7 @@ The current release targets **Keycloak 26.8** and is built with **Java 21**, mat
    keycloak-26.8.2/bin/kc.sh start-dev
    ```
 
-Pull requests targeting `master` run `mvn clean verify`, including unit tests that validate theme structure and referenced assets.
+Pull requests targeting `main` run `mvn clean verify`, including unit tests that validate theme structure and referenced assets.
 
 ### Container build
 
@@ -48,7 +48,7 @@ docker build \
 
 ## Continuous integration
 
-A merge or push to `master` publishes:
+A merge or push to `main` publishes:
 
 - Maven package `com.knowprocess.keycloak:knowprocess-theme:2.0.0` to GitHub Packages
 - GHCR image `<GHCR_OWNER>/keycloak-knowprocess-theme` tagged with `2.0.0`, the short commit SHA, and `latest`
