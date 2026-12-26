@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Signika:wght@600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap');
 .login-pf body {
     background: url("../img/knowprocess-bg_1920.png") no-repeat center center fixed;
     background-size: cover;
@@ -73,8 +73,20 @@ a#kc-current-locale-link::after {
     padding-top: 40px;
 }
 
-.login-pf a:hover {
-    color: #0099d3;
+/* Keep login links readable without changing button or social-provider colours. */
+.login-pf a:not(.btn):not(.zocial),
+.login-pf-page .card-pf a:not(.btn):not(.zocial) {
+    color: #06c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-pf a:not(.btn):not(.zocial):hover,
+.login-pf a:not(.btn):not(.zocial):focus,
+.login-pf-page .card-pf a:not(.btn):not(.zocial):hover,
+.login-pf-page .card-pf a:not(.btn):not(.zocial):focus {
+    color: #004080;
+    text-decoration: underline;
 }
 
 #kc-logo {
@@ -523,7 +535,7 @@ a.zocial  {
 }
 
 .login-pf-page .card-pf{
-  margin-bottom: 10px;
+    margin-bottom: 10px;
 }
 
 #kc-form-login div.form-group:last-of-type,
@@ -557,7 +569,7 @@ form#kc-select-back-form div.login-pf-social-section {
 }
 
 .card-pf {
-  background: rgba(187, 211, 211, .7);
+  background: rgba(187, 211, 211, .8);
   margin: 0 auto;
   padding: 0 20px;
   max-width: 500px;
@@ -567,8 +579,15 @@ form#kc-select-back-form div.login-pf-social-section {
   font-weight: 700;
 }
 .card-pf .kc-page-title {
-  color: #9e3472;
+    color: #9e3472;
 }
+
+/* Override PatternFly's muted text on password-reset and passkey pages. */
+.login-pf-page .card-pf p {
+    color: #222222;
+    font-weight: 700;
+}
+
 .h1, .h2, h1, h2 {
     color: #9e3472;
     font-family: 'Signika', sans-serif;
